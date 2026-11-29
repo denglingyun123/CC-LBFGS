@@ -1,9 +1,0 @@
-date: 2026-11-25 19:20:57
-python: 3.12.3
-numpy: 2.5.5
-scipy: 1.18.1
-platform: Linux-5.15.0-94-generic-x86_64-with-glibc2.35
-processor: x86_64
-BLAS threads (OMP_NUM_THREADS): 1
-scikit-learn: 1.9.1
-args: {'data_dir': '/root/autodl-tmp/libsvm', 'datasets': ['australian', 'ijcnn1', 'ionosphere', 'splice', 'duke', 'real-sim', 'rcv1.binary', 'news20.binary'], 'algorithms': ['L-BFGS', 'LBFGSM', 'L-BFGS-D', 'CC-LBFGS', 'L-BFGS-C', 'L-BFGS-BB1', 'L-BFGS-GM', 'L-BFGS-CL'], 'repeats': 5, 'maxit': 2000, 'm': 5, 'gtol': 1e-06, 'download': False, 'out': 'results_logistic_s2'}
