@@ -28,7 +28,6 @@ curvature pairs, and is then projected onto a safeguard interval.
 | `run_basis_pursuit.py` | sparse recovery experiments (6 values of alpha x 20 random instances) |
 | `run_stage1.sh` | stage 1: sensitivity to the mixing cap eta_bar and the one-component variants |
 | `run_stage2.sh` | stage 2: main comparison, single-pair baselines, ablation and sensitivity |
-| `results/` | the results reported in the paper (see below) |
 
 ## Requirements
 
@@ -126,13 +125,7 @@ results/
     stage2_cutest.csv                    CUTEst, all methods and variants of stage 2
     results_logistic_s2/logistic_results.csv, logistic_env.txt
     results_bp_s2/bp_results.csv, bp_env.txt
-  paper_tables/                          LaTeX tables of the paper computed from these files
 ```
-
-In `paper_tables/`, the ratios are geometric means of (method / reference) over the runs
-solved by both methods, and the p-values are from the two-sided Wilcoxon signed-rank test.
-For sparse recovery, the six runs of one random instance (one per alpha) are not
-independent, so the test is applied to the 20 per-instance means of the log-ratios.
 
 * **Stage-1 label:** stage 1 was run while eta_bar = 0.5 was the default, so in the stage-1
   files the row `CC-LBFGS` means eta_bar = 0.5 (called `CC-eta0.5` in the code), and
