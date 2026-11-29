@@ -28,7 +28,6 @@ curvature pairs, and is then projected onto a safeguard interval.
 | `run_basis_pursuit.py` | sparse recovery experiments (6 values of alpha x 20 random instances) |
 | `run_stage1.sh` | stage 1: sensitivity to the mixing cap eta_bar and the one-component variants |
 | `run_stage2.sh` | stage 2: main comparison, single-pair baselines, ablation and sensitivity |
-| `results/` | the results reported in the paper (see below) |
 
 ## Requirements
 
