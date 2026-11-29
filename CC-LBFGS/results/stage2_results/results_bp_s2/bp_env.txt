@@ -1,0 +1,9 @@
+date: 2026-11-25 19:34:54
+python: 3.12.3
+numpy: 2.5.5
+scipy: 1.18.1
+platform: Linux-5.15.0-94-generic-x86_64-with-glibc2.35
+processor: x86_64
+BLAS threads (OMP_NUM_THREADS): 1
+RNG: numpy.random.default_rng (PCG64), seeds 97006855..97006874
+args: {'alphas': [5, 10, 15, 20, 25, 30], 'instances': 20, 'seed': 97006855, 'p': 512, 'q': 1024, 'sparsity': 0.1, 'algorithms': ['L-BFGS', 'LBFGSM', 'L-BFGS-D', 'CC-LBFGS', 'L-BFGS-C', 'L-BFGS-BB1', 'L-BFGS-GM', 'L-BFGS-CL'], 'repeats': 3, 'maxit': 2000, 'm': 5, 'gtol_rel': 1e-06, 'xtol': 1e-08, 'out': 'results_bp_s2'}
