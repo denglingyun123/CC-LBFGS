@@ -16,7 +16,7 @@ precision here (||b|| ~ 2e2, attainable ||grad|| ~ 1e-8 ||b||).
 
 For each (alpha, instance, algorithm): one run that stores the iterates gives
 the counts and the error history ||x(y_k) - u||; then --repeats timed runs
-(iterates not stored) give the CPU time. Runs are serial, BLAS single-threaded.
+(iterates not stored) give the wall-clock time. Runs are serial, BLAS single-threaded.
 
 Examples
 --------

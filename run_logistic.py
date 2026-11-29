@@ -5,7 +5,7 @@ Regularized logistic regression experiments.
 
 For every (data set, algorithm) pair the solver is run --repeats times; the
 iteration/evaluation counts come from the first run (the runs are
-deterministic) and the CPU time is summarized over all runs (median, min,
+deterministic) and the wall-clock time is summarized over all runs (median, min,
 quartiles). Runs are serial and BLAS is pinned to one thread by default.
 
 Examples

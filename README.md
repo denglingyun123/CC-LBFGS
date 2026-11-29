@@ -28,6 +28,7 @@ curvature pairs, and is then projected onto a safeguard interval.
 | `run_basis_pursuit.py` | sparse recovery experiments (6 values of alpha x 20 random instances) |
 | `run_stage1.sh` | stage 1: sensitivity to the mixing cap eta_bar and the one-component variants |
 | `run_stage2.sh` | stage 2: main comparison, single-pair baselines, ablation and sensitivity |
+| `results/` | the results reported in the paper (see below) |
 
 ## Requirements
 
@@ -67,8 +68,9 @@ JOBS=20 bash run_stage2.sh /path/to/libsvm    # more parallel CUTEst workers
 All runs use at most 2000 iterations. The CUTEst runs are executed in parallel and only
 their iteration and evaluation counts are used. The application runs are serial; each run
 is timed five times (logistic regression) or three times (each sparse recovery instance)
-and the median CPU time is reported. The counts do not depend on the machine; the CPU
-times do.
+and the median wall-clock time (`time.perf_counter`) is reported. The counts do not depend
+on the machine; the times do. The columns named `cpu_*` in the result files contain these
+wall-clock times (the name is historical).
 
 Besides the CSV files, the application runs write the iteration histories
 (`*_histories.pkl`), which are used only for the convergence plots and are not included
@@ -127,6 +129,11 @@ results/
   paper_tables/                          LaTeX tables of the paper computed from these files
 ```
 
+In `paper_tables/`, the ratios are geometric means of (method / reference) over the runs
+solved by both methods, and the p-values are from the two-sided Wilcoxon signed-rank test.
+For sparse recovery, the six runs of one random instance (one per alpha) are not
+independent, so the test is applied to the 20 per-instance means of the log-ratios.
+
 * **Stage-1 label:** stage 1 was run while eta_bar = 0.5 was the default, so in the stage-1
   files the row `CC-LBFGS` means eta_bar = 0.5 (called `CC-eta0.5` in the code), and
   `CC-eta0.25` is the final CC-LBFGS.
@@ -135,9 +142,9 @@ results/
   `initial_gnorm`, `final_f`, `cpu_time` (from parallel runs, not used), `error`. The TRIDIA
   rows have no dimension and report the SIFDecode failure.
 * **Logistic regression** (one row per data set and method): data size, `iter`, `nfev`,
-  final objective and gradient norm, `success`, stopping reason, and CPU-time statistics
+  final objective and gradient norm, `success`, stopping reason, and wall-clock time statistics
   over the timed repetitions (`cpu_median` is reported in the paper).
 * **Sparse recovery** (one row per alpha, instance and method): `seed`, `norm_b`, `gtol`
   (= 1e-6 ||b||), `iter`, `nfev`, final gradient norm, `success`, initial and final error
-  `||x(y_k) - u||`, relative final error, and CPU-time statistics.
+  `||x(y_k) - u||`, relative final error, and wall-clock time statistics.
 * `*_env.txt`: software versions and command-line arguments of each run.
